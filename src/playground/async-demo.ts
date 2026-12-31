@@ -1,5 +1,7 @@
 // promise code
 
+import { promiseHooks } from "node:v8"
+
 const cookeAsync = (food: string): Promise<string> => {
 	return new Promise((resolve, reject) => {
 		setTimeout(() => {
@@ -32,21 +34,38 @@ const cookeAsync = (food: string): Promise<string> => {
 
 // async
 
-const makeLunch = async () => {
+// const makeLunch = async () => {
+// 	try {
+// 		const rice = await cookeAsync("rice")
+// 		console.log(rice)
+
+// 		const chicken = await cookeAsync("chicken")
+// 		console.log(chicken)
+
+// 		const dal = await cookeAsync("dal")
+// 		console.log(dal)
+
+// 		const nothing = await cookeAsync("")
+// 		console.log(nothing)
+// 	} catch (error: any) {
+// 		console.log(error.message)
+// 	}
+// }
+// makeLunch()
+
+// Parallel async
+
+const makeDinner = async () => {
 	try {
-		const rice = await cookeAsync("rice")
-		console.log(rice)
+		const [rice, beef] = await Promise.all([
+			cookeAsync("rice"),
+			cookeAsync("beef"),
+		])
 
-		const chicken = await cookeAsync("chicken")
-		console.log(chicken)
-
-		const dal = await cookeAsync("dal")
-		console.log(dal)
-
-		const nothing = await cookeAsync("")
-		console.log(nothing)
+		console.log(rice, beef)
 	} catch (error: any) {
-		console.log(error.message)
+		console.log(error)
 	}
 }
-makeLunch()
+
+makeDinner()
