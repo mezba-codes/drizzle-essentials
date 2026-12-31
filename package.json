@@ -5,8 +5,10 @@
 	"main": "server.js",
 	"scripts": {
 		"dev": "tsx watch src/server.ts",
-		"check:write": "prettier --write \"src/**/*.ts\"",
-		"check": "tsc --noEmit"
+		"check": "biome check",
+		"check:write": "biome check --write",
+		"lint": "biome lint",
+		"format": "biome format --write"
 	},
 	"dependencies": {
 		"cookie-parser": "^1.4.7",
